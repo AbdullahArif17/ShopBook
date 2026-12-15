@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopBook | Offline retail ledger</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6ef;color:#113d34;font:17px/1.55 system-ui}main{max-width:1060px;margin:auto;padding:5vw}
+section{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+article{flex:1 1 320px}h1{font-size:clamp(46px,9vw,98px);letter-spacing:-.07em;margin:8px 0;line-height:1.1}
+h2{letter-spacing:-1px}small{font-weight:700;letter-spacing:.1em}
+video{width:min(100%,280px);border:7px solid #12372e;border-radius:30px;box-shadow:0 24px 52px #0b473422;margin:auto}
+a{color:inherit;display:inline-block;margin:8px 10px 8px 0}
+.cta{background:#094c40;color:#cefa80;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:bold}
+aside{border-radius:22px;background:#094c40;padding:4%;margin:48px 0;color:white}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.flow b{padding:12px;border-radius:10px;background:#cefa80;color:#094c40}
+figure{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}img{width:100%;border:1px solid #cedad4;border-radius:18px}
+</style></head><body><main>
+<section><article><small>01 / $0 INFRASTRUCTURE SERIES</small><h1>ShopBook</h1>
+<h2>A pocket ledger for Pakistani shopkeepers</h2>
+<p>A shopkeeper sells two bags of rice for Rs 760. The customer pays Rs 260 today. Where does the remaining Rs 500 go?</p>
+<p>One sale updates inventory, adds Rs 500 to the customer's khata and records gross profit at the original cost. When the customer pays later, the balance falls without counting the sale twice.</p>
+<a class="cta" href="../app/src/main/assets/index.html">Try the demo →</a> <a href="receipt.pdf">Sample receipt</a>
+<p>Choose “Try sample data” in a fresh browser. All names and transactions in this demo are fictional.</p></article>
+<video controls muted playsinline poster="overview.png" src="demo.mp4"></video></section>
+<aside><small>ANDROID ARCHITECTURE</small>
+<h2>What happens offline</h2>
+<div class="flow"><b>WebView interface</b> → <b>JavaScript ledger</b> → <b>Java bridge</b> → <b>SQLite</b></div>
+<p>Amounts use integer paisa. The Android app saves a complete ledger snapshot in a single database write. The browser demo uses local storage. Both run the same sales and repayment logic.</p></aside>
+<figure><img src="sale.png" alt="Credit sale"><img src="khata.png" alt="Customer ledger"><img src="urdu.png" alt="Urdu dashboard"></figure>
+<h2>Design trade-off</h2><p>The prototype needs no login, paid API or hosting service. Records stay on one device. It has no backup or recovery yet, so use sample data while evaluating it.</p></main></body></html>
